@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Relatório — Métrica de Sustentabilidade Ambiental</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="relatorio.css" />
+</head>
+<body>
+
+  <!-- NAV -->
+  <header class="nav no-print">
+    <div class="container nav__inner">
+      <a href="index.html" class="nav__brand" style="text-decoration:none;">
+        <span class="nav__fgv">FGV</span>
+        <span class="nav__direito">DIREITO SP</span>
+      </a>
+      <div style="display:flex;gap:10px;">
+        <a href="questionario.html" class="btn btn--sm btn--ghost">Editar respostas</a>
+        <button class="btn btn--sm btn--primary" onclick="window.print()">Imprimir / Salvar PDF</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- SEM DADOS -->
+  <div id="semDados" style="display:none" class="sem-dados">
+    <div class="sem-dados__inner">
+      <div style="font-size:3rem">📋</div>
+      <h2>Nenhuma resposta encontrada</h2>
+      <p>Você precisa preencher o questionário antes de visualizar o relatório.</p>
+      <a href="questionario.html" class="btn btn--primary btn--lg">Ir para o questionário</a>
+    </div>
+  </div>
+
+  <!-- RELATÓRIO -->
+  <div id="relatorio" style="display:none">
+
+    <!-- CABEÇALHO DO RELATÓRIO -->
+    <div class="rel-hero">
+      <div class="container">
+        <div class="rel-hero__tag no-print">Relatório de Autoavaliação</div>
+        <h1 class="rel-hero__title">Métrica de Sustentabilidade Ambiental</h1>
+        <p class="rel-hero__sub">FGV Direito SP · Empresas de Capital Fechado</p>
+        <p class="rel-hero__date" id="relData"></p>
+      </div>
+      <div class="hero__skyline"></div>
+    </div>
+
+    <div class="container rel-body">
+
+      <!-- SCORE GERAL -->
+      <section class="rel-section">
+        <div class="score-geral-wrap">
+          <div class="score-geral" id="scoreGeralCard"></div>
+          <div class="score-resumo" id="scoreResumoCard"></div>
+        </div>
+      </section>
+
+      <!-- RADAR + DIMENSÕES -->
+      <section class="rel-section">
+        <h2 class="rel-section__title">Visão geral por dimensão</h2>
+        <div class="radar-wrap">
+          <div class="radar-chart-box">
+            <svg id="radarSVG" viewBox="0 0 520 520" xmlns="http://www.w3.org/2000/svg"></svg>
+          </div>
+          <div class="radar-legend" id="radarLegend"></div>
+        </div>
+      </section>
+
+      <!-- CARDS DAS DIMENSÕES -->
+      <section class="rel-section">
+        <h2 class="rel-section__title">Pontuação por dimensão</h2>
+        <div class="dim-cards" id="dimCards"></div>
+      </section>
+
+      <!-- INSIGHTS -->
+      <section class="rel-section">
+        <h2 class="rel-section__title">Análise de resultados</h2>
+        <div class="insights-wrap" id="insightsWrap"></div>
+      </section>
+
+      <!-- DETALHAMENTO -->
+      <section class="rel-section">
+        <h2 class="rel-section__title">Detalhamento por indicador</h2>
+        <p class="rel-section__sub">Clique em uma dimensão para expandir as respostas detalhadas.</p>
+        <div class="detalhe-wrap" id="detalheWrap"></div>
+      </section>
+
+      <!-- NOTA FINAL -->
+      <section class="rel-section rel-nota no-print">
+        <p>
+          <strong>Importante:</strong> Este relatório não constitui certificação, auditoria, ranking ou premiação.
+          Trata-se de uma ferramenta diagnóstica cujos resultados refletem exclusivamente a autoavaliação
+          realizada pela própria empresa no âmbito do projeto interdisciplinar da FGV Direito SP.
+        </p>
+      </section>
+
+    </div>
+  </div>
+
+  <!-- Carregar dados e lógica -->
+  <script src="questionario.js"></script>
+  <script src="relatorio.js"></script>
+</body>
+</html>

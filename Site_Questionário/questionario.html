@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Questionário — Métrica de Sustentabilidade Ambiental</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="questionario.css" />
+</head>
+<body>
+
+  <!-- NAV -->
+  <header class="nav">
+    <div class="container nav__inner">
+      <a href="index.html" class="nav__brand" style="text-decoration:none;">
+        <span class="nav__fgv">FGV</span>
+        <span class="nav__direito">DIREITO SP</span>
+      </a>
+      <div class="nav__progress-wrap">
+        <span class="nav__progress-label" id="navProgressLabel">0 de 35 respondidas</span>
+        <div class="nav__progress-bar">
+          <div class="nav__progress-fill" id="navProgressFill"></div>
+        </div>
+      </div>
+      <button class="btn btn--sm btn--ghost-dark" id="btnSalvar">Salvo automaticamente</button>
+    </div>
+  </header>
+
+  <!-- TELA INICIAL -->
+  <div class="q-start" id="telaInicio">
+    <div class="q-start__inner">
+      <div class="q-start__tag">Autoavaliação · FGV Direito SP</div>
+      <h1 class="q-start__title">Questionário de<br /><span class="highlight">Sustentabilidade Ambiental</span></h1>
+      <p class="q-start__desc">
+        Responda com base no que a empresa <strong>faz hoje</strong>, não no que pretende fazer.
+        Em caso de dúvida entre duas alternativas, escolha a mais conservadora.
+      </p>
+      <div class="q-start__stats">
+        <div class="q-start__stat"><strong>35</strong> perguntas</div>
+        <div class="q-start__stat"><strong>8</strong> dimensões</div>
+        <div class="q-start__stat"><strong>~30</strong> minutos</div>
+      </div>
+      <div class="q-start__actions">
+        <button class="btn btn--primary btn--lg" id="btnIniciar">Iniciar questionário</button>
+        <button class="btn btn--outline btn--lg" id="btnRetomar" style="display:none">Retomar onde parei</button>
+      </div>
+      <p class="q-start__note">Seu progresso é salvo automaticamente no navegador.</p>
+    </div>
+  </div>
+
+  <!-- QUESTIONÁRIO PRINCIPAL -->
+  <div class="q-app" id="telaQuestionario" style="display:none">
+
+    <!-- SIDEBAR -->
+    <aside class="q-sidebar" id="sidebar">
+      <div class="q-sidebar__title">Dimensões</div>
+      <nav class="q-sidebar__nav" id="sidebarNav"></nav>
+      <div class="q-sidebar__footer">
+        <div class="q-sidebar__total" id="sidebarTotal">0 / 35 respondidas</div>
+        <button class="btn btn--primary btn--sm" id="btnFinalizar" disabled>Gerar relatório</button>
+      </div>
+    </aside>
+
+    <!-- CONTEÚDO -->
+    <main class="q-main" id="qMain">
+      <div class="q-dim-header" id="dimHeader"></div>
+      <div class="q-questions" id="questionsContainer"></div>
+      <div class="q-nav-footer">
+        <button class="btn btn--outline btn--sm" id="btnAnterior" disabled>&#8592; Anterior</button>
+        <span class="q-nav-footer__pos" id="dimPos"></span>
+        <button class="btn btn--primary btn--sm" id="btnProxima">Próxima &#8594;</button>
+      </div>
+    </main>
+
+  </div>
+
+  <script src="questionario.js"></script>
+</body>
+</html>
